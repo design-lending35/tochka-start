@@ -1,125 +1,472 @@
-<!doctype html>
-<html lang="ru">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#F1E8DE">
-<meta name="description" content="Точка старта · Для себя. Личная тетрадь, чтобы увидеть свой 2026 год и выбрать направление на 2027.">
-<title>Точка старта · Для себя | 2026–2027</title>
-<link rel="stylesheet" href="./fonts/fonts.css">
-<link rel="stylesheet" href="./style.css">
-<script src="./app.js" defer></script>
-</head>
-<body>
-<header class="top wrap">
-  <a class="brand" href="#home"><span aria-hidden="true">·</span> Точка старта</a>
-  <nav aria-label="Разделы сайта"><a href="#home" id="nav-home">Главная</a><a href="#chapter-0" id="nav-work">Тетрадь</a></nav>
-</header>
-<main class="wrap">
-  <section id="home" aria-labelledby="home-title">
-    <div class="hero">
-      <p class="eyebrow">Личная тетрадь · 2026–2027</p>
-      <h1 id="home-title">Точка старта<span aria-hidden="true"> ·</span><br><em>Для себя</em></h1>
-      <div class="hero-copy">
-        <p class="hero-lead">Пространство, чтобы услышать себя, увидеть свой год и выбрать направление, в котором хочется жить</p>
-        <p>Оглянись на 2026-й, заметь, что было важным, и выбери, чему хочешь дать больше места в 2027-м. Не обязательно заполнять всё за один раз.</p>
-      </div>
-      <a class="button primary" id="start" href="#first-question">Ответить на первый вопрос</a>
-      <p class="hero-hint" id="start-hint">Можно начать с пары минут и одного вопроса</p>
-      <a id="home-final" class="text-button" href="#final" hidden>Открыть финал</a>
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Точка старта. Для себя.</title><style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Manrope:wght@400;500;600&display=swap');
+:root{--navy:#13273f;--wine:#4e0000;--paper:#f1e8de;--blue:#839aaf;--brown:#694634;--serif:'Cormorant Garamond',Georgia,serif;--sans:Manrope,Arial,sans-serif}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--navy);font:16px/1.65 var(--sans)}a{color:inherit;text-decoration:none}button,select{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible,textarea:focus-visible{outline:2px solid #a87b50;outline-offset:4px}header{position:absolute;z-index:5;top:0;width:100%;display:flex;align-items:center;justify-content:space-between;padding:27px 5.5%;color:var(--paper);gap:24px}.brand{font:28px/ .95 var(--serif);display:flex;gap:14px;align-items:center}.brand span{font-size:45px;color:#d4b18b}.brand em{font-size:23px}nav{display:flex;gap:32px;font-size:13px}.btn{display:inline-flex;align-items:center;justify-content:space-between;gap:28px;padding:15px 29px;border:1px solid currentColor;background:transparent;color:inherit;font:23px/1.15 var(--serif);transition:background .25s,color .25s}.btn:hover{background:var(--paper);color:var(--wine)}.primary{background:var(--wine);color:var(--paper);border-color:#a47b66}.small{font:13px var(--sans);padding:11px 22px;border-radius:40px}.eyebrow{font-size:11px;letter-spacing:.23em;text-transform:uppercase}.hero{position:relative;min-height:100svh;background:#101b28;color:var(--paper);display:flex;align-items:center;overflow:hidden;padding:125px 7% 90px}.hero:before{content:'';position:absolute;inset:0 0 0 35%;background:url('assets/hero.webp') center/cover no-repeat}.hero:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#101923 0%,#101923 29%,#101923df 38%,transparent 65%),linear-gradient(0deg,#10192399,transparent 25%)}.hero-content{position:relative;z-index:2;width:61%;max-width:900px}.hero h1{font:400 clamp(70px,8.5vw,154px)/.82 var(--serif);letter-spacing:-.055em;margin:35px 0}.hero h1 em{display:block;color:#ecd5bc;margin-left:.32em;font-weight:400}.hero p:not(.eyebrow){max-width:480px;font-size:19px;margin:25px 0 35px}.ornament{display:flex;align-items:center;gap:15px;color:#d1b08a;width:220px}.ornament:before,.ornament:after{content:'';height:1px;background:currentColor;flex:1}.hero-foot{position:absolute;z-index:3;bottom:25px;left:7%;right:7%;display:flex;justify-content:space-between;font-size:10px;letter-spacing:.22em}.section{min-height:90vh;padding:100px 8%;position:relative}.intro{display:grid;grid-template-columns:1.1fr .9fr;gap:8%;align-items:center}.intro h2,.chapter h2,.closing h2{font:400 clamp(56px,6.5vw,112px)/.91 var(--serif);letter-spacing:-.045em;margin:25px 0}.intro h2 em{color:var(--wine)}.intro p{max-width:510px}.photo{position:relative;min-height:550px;background:url('assets/past.webp') center/cover}.photo:before{content:'';position:absolute;inset:-18px 18px 18px -18px;border:1px solid #69463477;pointer-events:none}.photo-caption{position:absolute;bottom:-38px;right:0;font:italic 20px var(--serif)}.chapter{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:7%;min-height:90vh;overflow:hidden}.chapter .picture{min-height:65vh;background-position:center;background-size:cover}.chapter.dark{background:var(--navy);color:var(--paper)}.chapter.wine{background:var(--wine);color:var(--paper)}.chapter.light{background:var(--paper);color:var(--wine)}.chapter .number{font:italic 90px/.9 var(--serif);opacity:.5}.chapter p{max-width:440px;margin-bottom:30px}.chapter .picture.pause{background-image:url('assets/pause.webp')}.chapter .picture.past{background-image:url('assets/past.webp')}.chapter .picture.bridge{background-image:url('assets/bridge.webp')}.chapter .picture.future{background-image:url('assets/future.webp')}.chapter:nth-child(even) .picture{order:-1}.route{padding:90px 8%;background:var(--navy);color:var(--paper)}.route h2{font:400 75px/.95 var(--serif);margin:15px 0 45px}.route-line{display:grid;grid-template-columns:1fr 1fr;gap:50px;border-top:1px solid #839aaf88}.closing{min-height:75vh;background:linear-gradient(90deg,#13273fee,#13273f33),url('assets/future.webp') center/cover;color:var(--paper);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}footer{padding:30px 7%;background:#101b28;color:var(--paper);display:flex;justify-content:space-between;font-size:12px}.work{min-height:100vh;padding-top:100px}.work-header{background:var(--navy);position:fixed}.progress{height:3px;background:#d6c6b7;margin:12px 0}.progress i{display:block;height:100%;background:var(--wine);transition:width .3s}.exercise{padding:65px 8%;max-width:980px;width:100%;margin:auto}.exercise h1{font:400 clamp(48px,5vw,85px)/.98 var(--serif);color:var(--wine);margin:15px 0 25px}.exercise .introtext{white-space:pre-line;max-width:700px}.field{border:0;padding:0;margin:38px 0}.field label,.field legend{font:500 28px/1.15 var(--serif);color:var(--wine);display:block;margin-bottom:12px}.field textarea{font:16px/1.7 var(--sans);display:block;width:100%;border:0;border-bottom:1px solid #aa9280;background:#ffffff35;padding:15px;resize:vertical;min-height:55px;margin-bottom:10px;color:var(--navy);border-radius:0}.actions{display:flex;gap:12px;flex-wrap:wrap;margin:35px 0}.actions .btn:hover{background:var(--navy);color:white}.muted{font-size:12px;color:var(--brown)}.print-only{display:none}[hidden]{display:none!important}@media(max-width:850px){header{padding:20px 5%}nav{display:none}.brand{font-size:23px}.brand em{font-size:20px}.hero{padding:120px 6% 85px;align-items:flex-start}.hero:before{inset:35% 0 0;background-position:center}.hero:after{background:linear-gradient(180deg,#101923 15%,#101923ee 29%,#10192322 65%,#10192388)}.hero-content{width:100%}.hero h1{font-size:clamp(62px,13vw,105px)}.hero p:not(.eyebrow){font-size:15px;max-width:340px}.section{padding:75px 6%;min-height:auto}.intro,.chapter{grid-template-columns:1fr;gap:35px}.photo,.chapter .picture{min-height:400px}.chapter:nth-child(even) .picture{order:0}.route{padding:65px 6%}.route-line{gap:20px}.exercise{padding:30px 6%}.closing{min-height:65vh}.hero-foot{font-size:8px}footer{gap:15px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}@media print{body{background:white;color:#13273f}header,footer,#home,#work,#final,#transition{display:none!important}.print-only{display:block}.print-only h1{font:40px Georgia;color:#4e0000}.print-only section{break-before:page}.print-only p{white-space:pre-wrap;overflow-wrap:anywhere}.print-only h3{break-after:avoid}}
+
+/* Editorial layout: artwork retains its native aspect ratio at every breakpoint. */
+.hero{display:grid;grid-template-columns: minmax(0,1.05fr) minmax(0,1fr);gap:3%;padding:125px 6% 85px;min-height:100svh;align-items:center;background:#101b28;overflow:visible}
+.hero:before,.hero:after{display:none}.hero-art{grid-column:2;grid-row:1;width:100%;height:auto;display:block;max-height:76svh;object-fit:contain;object-position:center;filter:drop-shadow(0 20px 35px #0005)}.hero-content{grid-column:1;grid-row:1;width:100%;max-width:none}.hero h1{font-size:clamp(62px,7vw,125px);line-height:.9}.hero h1 em{margin-left:.15em}.hero-foot{bottom:22px}.hero p:not(.eyebrow){font-size:17px}.section{min-height:0;padding:110px 8%}.intro{gap:7%;min-height:85vh}.photo{min-height:0;background:none;margin:0 0 40px}.photo img{display:block;width:100%;height:auto}.photo:before{inset:-15px 15px 15px -15px}.photo-caption{bottom:-36px}.chapter{gap:8%;min-height:85vh;overflow:visible}.chapter .picture{min-height:0;background:none!important;margin:0;width:100%;position:relative}.chapter .picture img{width:100%;height:auto;display:block;object-fit:contain;max-height:76vh}.chapter .picture:before{content:'';position:absolute;inset:-14px 14px 14px -14px;border:1px solid currentColor;opacity:.27;pointer-events:none}.chapter .picture.past:before,.chapter .picture.future:before{inset:14px -14px -14px 14px}.chapter .number{font-size:68px}.chapter h2{font-size:clamp(48px,6.1vw,105px)}.chapter .picture.pause,.chapter .picture.bridge{max-width:440px;justify-self:center}.closing{display:grid;grid-template-columns:1fr 1fr;gap:24px 6%;background:var(--navy);min-height:65vh;align-content:center;align-items:center}.closing-art{grid-column:2;grid-row:1 / span 5;width:100%;height:auto;display:block}.closing> :not(.closing-art){grid-column:1;justify-self:start}.closing h2{margin:0}.closing .actions{margin:0}.closing p{margin:0}.closing .eyebrow{margin-bottom:4px}
+@media(max-width:850px){.hero{grid-template-columns:1fr;gap:35px;padding:115px 6% 75px;min-height:0}.hero-content{grid-column:1;grid-row:1}.hero-art{grid-column:1;grid-row:2;max-height:none}.hero h1{font-size:clamp(54px,12vw,100px)}.hero-foot{bottom:18px}.section{padding:75px 7%}.intro,.chapter,.closing{grid-template-columns:1fr;gap:34px;min-height:0}.chapter .picture img{max-height:none}.chapter .picture.pause,.chapter .picture.bridge{max-width:390px}.chapter:nth-child(even) .picture{order:0}.closing-art{grid-column:1;grid-row:auto;order:5}.closing> :not(.closing-art){grid-column:1}.photo-caption{font-size:17px}.brand{gap:8px}.brand span{font-size:32px}.small{padding:10px 13px}.hero h1 em{margin-left:0}}
+.route-line article { padding: 28px 0; border-bottom: 1px solid #839aaf88; }
+.route-line h3 { font: 500 clamp(31px, 4vw, 58px)/1 var(--serif); margin: 0 0 20px; }
+.route-line article .btn { display: inline-flex; padding: 15px 29px; border: 1px solid currentColor; }
+.work-body { max-width: 980px; margin: auto; }
+.section-menu { margin: 25px 8% 0; }
+.section-menu details { margin-top: 8px; border: 1px solid #aa9280; }
+.section-menu summary { cursor: pointer; padding: 12px 16px; font-weight: 600; overflow-wrap: anywhere; }
+.section-menu ol { list-style: none; padding: 0; margin: 0; border-top: 1px solid #aa9280; }
+.section-menu li + li { border-top: 1px solid #69463433; }
+.section-menu li a { display: flex; flex-wrap: wrap; column-gap: 16px; align-items: baseline; justify-content: space-between; padding: 10px 16px; }
+.section-menu li a:hover, .section-menu a[aria-current="page"] { background: #e5d8ca; }
+.section-status { color: var(--brown); font-size: 13px; white-space: nowrap; }
+.work-body .exercise { padding-top: 28px; }
+.chapter-progress { display: flex; flex-wrap: wrap; gap: 4px 20px; color: var(--brown); font-size: 14px; }
+.question-hint { color: #13273fcc; font-size: 15px; margin-top: 0; }
+#emptyDialog { color: var(--navy); background: var(--paper); border: 1px solid #aa9280; width: min(94%, 520px); padding: 24px; }
+#emptyDialog::backdrop { background: #101b2899; }
+#emptyDialog .actions { margin: 20px 0 0; }
+@media (max-width: 850px) {
+  .section-menu { margin-inline: 6%; }
+  .work-header { gap: 10px; }
+  .work-header .small { text-align: center; }
+}
+@media (max-width: 580px) {
+  #header { gap: 10px; padding-block: 14px; }
+  #header .brand { font-size: 21px; }
+  #header .brand em { font-size: 18px; }
+  #topStart { text-align: center; min-height: 44px; }
+  .hero { padding-top: 96px; }
+  .hero h1 { margin-block: 22px; }
+  .hero p:not(.eyebrow) { margin-block: 16px 21px; }
+  .section-menu summary { min-height: 44px; }
+  .work-body .exercise { padding-top: 20px; }
+  .exercise h1 { font-size: clamp(32px, 8.5vw, 46px); margin-block: 12px 18px; }
+  #work .actions .btn, #decision .actions .btn, #final .actions .btn {
+    min-height: 48px;
+  }
+}
+@media (max-width: 350px) {
+  .hero h1 { font-size: clamp(42px, 14vw, 49px); }
+  #header .brand { gap: 5px; }
+  #header .brand span { font-size: 27px; }
+  #topStart { padding-inline: 9px; font-size: 12px; }
+}
+@media (max-width: 580px) {
+  .route-line { grid-template-columns: 1fr; gap: 0; }
+  .route h2 { font-size: clamp(42px, 11vw, 70px); margin-bottom: 24px; }
+}
+@media (pointer: coarse) {
+  #chapterTitle:focus, #sectionsLabel:focus, #decision h1:focus, #final h1:focus { outline: none; }
+}
+@media print { #decision { display: none !important; } }
+.hero { display: flex; }
+.hero-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  column-gap: 3%;
+  grid-template-rows: auto auto auto;
+}
+.hero-title { grid-area: 1 / 1; align-self: end; }
+.hero-copy { grid-area: 2 / 1; }
+.hero-art { grid-area: 1 / 2 / span 3; align-self: center; }
+.hero #start { grid-area: 3 / 1; align-self: start; justify-self: start; }
+@media (max-width: 850px) {
+  .hero { display: block; padding: 102px 6% 65px; }
+  .hero-content { display: block; text-align: center; }
+  .hero-title .eyebrow { margin: 0 0 15px; }
+  .hero h1 { margin: 0; font-size: clamp(44px, 12vw, 60px); }
+  .hero .ornament { display: none; }
+  .hero-art { max-height: clamp(130px, calc(100svh - 310px), 310px); margin: 18px auto 16px; }
+  .hero #start { display: flex; width: 100%; min-height: 50px; justify-content: center; }
+  .hero-copy p:not(.eyebrow) { margin: 15px auto 0; }
+}
+</style></head><body><header id="header"><a class="brand" href="#home"><span>✧</span><div>Точка старта.<br><em>Для себя.</em></div></a><nav><a href="#about">О проекте</a><a href="#route">Как это работает</a><a href="#inside">Что внутри</a></nav><a class="btn small" id="topStart" href="#chapter-0">Начать путь ↗</a></header>
+<main id="home"><section class="hero">
+  <div class="hero-content">
+    <div class="hero-title">
+      <p class="eyebrow">Личная практика · 2026 — 2027</p>
+      <h1>Точка старта.<em>Для себя.</em></h1>
+      <div class="ornament" aria-hidden="true">✧</div>
     </div>
-
-    <section class="first-question" id="first-question" aria-labelledby="first-title">
-      <div class="question-copy">
-        <h2 id="first-title" tabindex="-1">Каким был для тебя 2026 год по ощущениям?</h2>
-        <p id="first-description">Вспомни не только то, что произошло, но и то, как тебе жилось. Можно начать с одного слова или пары фраз.</p>
-      </div>
-      <div class="question-answer">
-        <details class="example"><summary>Посмотреть пример</summary><p>Год был насыщенным, но я часто уставала. Самыми тёплыми вспоминаются выходные, когда не нужно было никуда спешить.</p></details>
-        <textarea id="first-answer" rows="4" aria-labelledby="first-title" aria-describedby="first-description first-status" placeholder="Напиши здесь…"></textarea>
-        <div class="field-status"><p id="first-status" role="status"></p><button type="button" class="text-button retry" hidden>Повторить</button></div>
-        <div class="actions"><a class="button primary" href="#chapter-0">Продолжить</a><a class="button secondary" href="#chapter-0">Пропустить пока</a></div>
-      </div>
-    </section>
-
-    <section class="overview" id="sections" aria-labelledby="overview-title">
-      <div class="overview-heading">
-        <div><h2 id="overview-title" tabindex="-1">Все разделы тетради</h2><p>Можно идти по порядку или открыть раздел, который сейчас тебе ближе.</p></div>
-        <div class="progress home-progress">
-          <div class="progress-label"><span>Прогресс</span><strong data-progress-count></strong></div>
-          <div class="progress-track" data-progress role="progressbar" aria-label="Прогресс тетради" aria-valuemin="0" aria-valuemax="14"><div></div></div>
-        </div>
-      </div>
-      <div class="parts" id="parts"></div>
-      <p class="storage-note">Ответы сохраняются в этом браузере. Чтобы продолжить, открой тетрадь здесь же.</p>
-    </section>
-
-    <section class="editorial">
-      <div>
-        <h2>Для кого эта тетрадь</h2>
-        <p>Для тебя, если в повседневных делах сложно расслышать собственное «я хочу». Если тебе важно посмотреть на год не только через то, что ты успела, но и через то, как тебе жилось: что радовало, чего не хватало и на что были силы.</p>
-        <p>Эта тетрадь поможет выделить время на себя, собрать разрозненные желания и выбрать, с чего начать. Не нужно заранее знать, каким должен быть следующий год.</p>
-      </div>
-      <div>
-        <h2>Что ты получишь</h2>
-        <ul>
-          <li><strong>Свой взгляд на прошедший год:</strong> увидишь не только события и достижения, но и то, как ты себя чувствовала, что тебя поддерживало и что забирало силы.</li>
-          <li><strong>Понимание того, чего хочется дальше:</strong> соберёшь желания и выберешь то, чему сейчас действительно хочешь уделить внимание.</li>
-          <li><strong>Первый посильный шаг:</strong> решишь, что можно сделать в ближайшее время, вместо того чтобы планировать всё сразу.</li>
-          <li><strong>Ориентир на год:</strong> сможешь вернуться к своим ответам, заметить, что уже изменилось, и пересмотреть планы, если изменятся силы или обстоятельства.</li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="future" aria-labelledby="future-title">
-      <h2 id="future-title">Другие тетради серии</h2>
-      <div class="future-grid">
-        <article class="future-card blue">
-          <p class="eyebrow">В разработке</p><h3>Точка старта · Для двоих</h3>
-          <p>Тетрадь для разговора с партнёром: о том, чего хочется каждому, что вы хотите сделать вместе и как можете поддержать друг друга.</p>
-          <a class="button secondary" href="./for-two/">Узнать о тетради для двоих</a>
-        </article>
-        <article class="future-card">
-          <p class="eyebrow">В разработке</p><h3>Точка старта · Для семьи</h3>
-          <p>Когда станет яснее, чего хочется тебе, можно поговорить о том, чего вы хотите вместе. Мы готовим семейную тетрадь про общий отдых, поддержку и договорённости, в которых есть место желаниям каждого.</p>
-          <a class="button secondary" href="./for-family/">Узнать о семейной тетради</a>
-        </article>
-      </div>
-    </section>
-  </section>
-
-  <section id="workbook" hidden aria-label="Рабочая тетрадь">
-    <div class="work-layout">
-      <aside class="sidebar">
-        <div class="progress">
-          <div class="progress-label"><span>Прогресс <span class="completion-star" aria-hidden="true">·</span></span><strong data-progress-count></strong></div>
-          <div class="progress-track" data-progress role="progressbar" aria-label="Прогресс тетради" aria-valuemin="0" aria-valuemax="14"><div></div></div>
-          <p id="progress-status" class="sr-only" aria-live="polite"></p>
-        </div>
-        <label class="chapter-picker">Перейти к разделу <select id="chapters-mobile"></select></label>
-        <nav id="chapters" aria-label="Разделы тетради"></nav>
-        <button class="button secondary sidebar-pdf" type="button" data-download>Скачать PDF</button>
-      </aside>
-      <article id="exercise"></article>
+    <img class="hero-art" src="assets/hero.webp" alt="Круглая арка с видом на горы на рассвете">
+    <a class="btn primary" id="start" href="#chapter-0">Начать путь</a>
+    <div class="hero-copy">
+      <p>Пространство для честного разговора с собой, подведения итогов и выбора направления на новый год.</p>
+      <p style="font-size:14px">Итоги 2026 — бесплатно. Планирование 2027 — 1 499 ₽.</p>
     </div>
-  </section>
-
-  <section id="final" hidden aria-labelledby="final-title">
-    <div class="final-stage">
-      <span class="final-mark" aria-hidden="true">·</span>
-      <div class="final-message">
-        <h1 id="final-title" tabindex="-1">Ты выбрал(а) направление.</h1>
-        <p>Ты подвёл(а) итоги. Ты увидел(а) путь.</p>
-        <p>Сделай глубокий вдох. Поблагодари себя.<br>Ты готов(а) идти дальше.</p>
-      </div>
-      <div class="final-actions">
-        <button type="button" class="button primary" data-download>Скачать PDF</button>
-        <a class="button secondary" href="#chapter-13">Вернуться к тетради</a>
-      </div>
+  </div><div class="hero-foot"><span>ПРОШЛОЕ · НАСТОЯЩЕЕ · БУДУЩЕЕ</span><a href="#about">ЛИСТАЙ ДАЛЬШЕ ↓</a></div></section>
+<section class="section intro" id="about"><div><div class="eyebrow">01 / О проекте</div><h2>От понимания себя —<br><em>к первым шагам.</em></h2>
+<p>«Точка старта» — цифровая тетрадь для подведения итогов года и планирования следующего.</p>
+<p>Осмысли свой опыт и чувства, пойми, чего хочешь, и преврати желания в цели и маленькие шаги.</p><a href="#route" class="btn">Узнать больше →</a></div><div class="photo"><img loading="lazy" src="assets/past.webp" alt="Открытый дневник в солнечном свете"><span class="photo-caption">Время, которое принадлежит тебе.</span></div></section>
+<section id="inside" class="section chapter dark"><div><div class="number">01 /</div><div class="eyebrow">Остановиться</div><h2>Прежде чем <em>двигаться дальше.</em></h2><p>Выбери тихое пространство и позволь себе быть здесь и сейчас.</p><a class="btn" href="#chapter-0">Открыть раздел «Перед началом» →</a></div><figure class="picture pause"><img loading="lazy" src="assets/pause.webp" alt="Женщина у арки над горной долиной"></figure></section>
+<section class="section chapter light"><div><div class="number">02 /</div><div class="eyebrow">Оглянуться</div><h2>Что осталось <em>с тобой?</em></h2><p>Вспомни важные события, решения, встречи и моменты, которые изменили тебя в 2026 году.</p><a class="btn" href="#chapter-1">Открыть раздел «О чём был мой год» →</a></div><figure class="picture past"><img loading="lazy" src="assets/past.webp" alt="Дневник воспоминаний"></figure></section>
+<section class="section chapter wine"><div><div class="number">03 /</div><div class="eyebrow">Осмыслить</div><h2>Прошлое становится <em>опорой.</em></h2><p>Забери с собой опыт. Оставь то, что больше не помогает двигаться вперёд.</p><a class="btn" href="#chapter-6">Открыть раздел «Итог года» →</a></div><figure class="picture bridge"><img loading="lazy" src="assets/bridge.webp" alt="Арка и морской горизонт"></figure></section>
+<section class="section chapter dark"><div><div class="number">04 /</div><div class="eyebrow">Выбрать направление</div><h2>Куда ты хочешь <em>прийти?</em></h2><p>Определи, чем хочешь наполнить новый год, и выбери свои ориентиры.</p><a class="btn" href="#transition">Узнать о второй части →</a></div><figure class="picture future"><img loading="lazy" src="assets/future.webp" alt="Дорога к рассвету"></figure></section>
+<section class="route" id="route">
+  <div class="eyebrow">Как это работает</div>
+  <h2>Две части. Один путь.</h2>
+  <p>Отвечай на вопросы прямо на сайте, в своём темпе. Начни с итогов года, затем переходи к планам.</p>
+  <div class="route-line">
+    <article>
+      <h3>2026 · Осмыслить прошлое</h3>
+      <p>Вспомни важное, прислушайся к своим чувствам и пойми, что хочешь взять с собой дальше.</p>
+      <p>8 разделов · Бесплатно</p>
+      <a class="btn" id="pastStart" href="#chapter-0">Подвести итоги →</a>
+    </article>
+    <article>
+      <h3>2027 · Наметить будущее</h3>
+      <p>Разберись в желаниях, выбери цели и наметь маленькие шаги к ним.</p>
+      <p>6 разделов · 1 499 ₽</p>
+      <a class="btn" href="#transition">Узнать больше →</a>
+    </article>
+  </div>
+  <p>Ответы сохраняются в этом браузере. К ним можно вернуться позже или сохранить их в PDF.</p>
+  <p id="homeProgress"></p>
+  <div class="progress" aria-hidden="true"><i id="homeBar"></i></div>
+</section><section class="section closing"><img class="closing-art" loading="lazy" src="assets/future.webp" alt="Дорога в горах"><div class="eyebrow">Твоя история продолжается</div><h2>Время выбрать <em>себя.</em></h2><a class="btn primary resume" href="#chapter-0">Начать путь →</a></section></main>
+<main id="work" class="work" hidden>
+  <div class="work-body">
+    <div class="section-menu">
+      <div id="sectionsLabel" class="eyebrow" tabindex="-1">Разделы тетради</div>
+      <p id="sectionsHint" class="muted" hidden>Нажми на название раздела, чтобы перейти к другому. Ответы сохранятся.</p>
+      <details id="sectionPicker">
+        <summary id="currentSection">Оглавление</summary>
+        <ol id="chapters" aria-labelledby="sectionsLabel"></ol>
+      </details>
+      <p id="sectionsProgress" hidden></p>
+      <div id="listActions" class="actions" hidden><button class="btn" type="button" onclick="exportPdf()">Сохранить PDF</button></div>
     </div>
-  </section>
-  <p id="download-status" role="status" hidden></p>
+    <article id="exercise" class="exercise"></article>
+  </div>
+  <dialog id="emptyDialog" aria-labelledby="emptyMessage">
+    <p id="emptyMessage">Здесь пока нет ответов. Можно пропустить раздел и вернуться позже.</p>
+    <form method="dialog" class="actions">
+      <button class="btn" value="skip">Пропустить пока</button>
+      <button class="btn" value="stay" autofocus>Остаться</button>
+    </form>
+  </dialog>
 </main>
-<footer class="wrap footer"><a class="brand" href="#home"><span aria-hidden="true">·</span> Точка старта</a><span>Личная тетрадь · 2026–2027</span></footer>
-</body>
-</html>
+<main id="decision" class="work" hidden>
+  <section class="exercise">
+    <h1 tabindex="-1">Остались непройденные разделы. Хочешь вернуться к ним или закончить на сегодня?</h1>
+    <div class="actions">
+      <a class="btn" href="#sections">Вернуться к разделам</a>
+      <a class="btn primary" href="#final">Закончить на сегодня</a>
+    </div>
+  </section>
+</main>
+<main id="final" class="work" hidden>
+  <section class="exercise">
+    <h1 tabindex="-1">Итоги 2026</h1>
+    <p id="finalProgress"></p>
+    <p>Сохрани свои ответы в PDF или узнай больше о второй части — планировании 2027 года.</p>
+    <div class="actions">
+      <button class="btn primary" type="button" onclick="exportPdf()">Сохранить итоги 2026 в PDF</button>
+      <a class="btn" href="#transition">Узнать о второй части →</a>
+      <a class="btn" href="#sections">Вернуться к разделам</a>
+    </div>
+  </section>
+</main><main id="transition" hidden><section class="section" style="padding-top:150px;min-height:90vh;background:#13273f;color:#f1e8de"><div class="eyebrow">2026 → 2027 · Следующий шаг</div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:50px;align-items:start"><div><h1 style="font:400 clamp(46px,6vw,90px)/.95 var(--serif);margin:25px 0">Наметить будущее. <em>Куда дальше?</em></h1><p>Во второй части ты сможешь выбрать свои ориентиры, сформулировать цели и создать личный план на 2027 год.</p><div style="font:56px var(--serif)">1 499 ₽</div><p>Один платёж. Без подписки.</p><a id="payLink" class="btn primary" hidden rel="noopener noreferrer" target="_blank">Продолжить путь →</a><button id="payDisabled" class="btn primary" disabled>Продолжить путь →</button><p id="payNote" style="font-size:13px">Оплата пока не подключена. Бесплатная часть доступна полностью.</p><div class="actions"><button class="btn" onclick="exportPdf()">Сохранить итоги 2026 в PDF</button><a class="btn" href="#sections">Вернуться к разделам</a></div></div><div style="border-top:1px solid #839aaf;padding-top:24px"><div class="eyebrow">Шесть глав · Платная часть</div><h2 style="font:40px var(--serif)">Твой личный маршрут</h2><p>01 / Шесть пожеланий себе</p><p>02 / Источники энергии</p><p>03 / Волшебные тройки 2027</p><p>04 / Волшебные тройки 2027 · продолжение</p><p>05 / Цели по сферам жизни</p><p>06 / Мой вклад</p></div></div></section></main><footer><span>✧ Точка старта. Для себя.</span><span><a href="./for-two/">Тетрадь для двоих</a> · <a href="./for-family/">Семейная тетрадь</a></span></footer><div id="print" class="print-only"></div>
+<script src="config.js"></script><script>
+const life=['Личная жизнь, семья','Карьера, обучение','Друзья, сообщество','Отдых, хобби, творчество','Физическое здоровье, спорт','Психология, самопознание','Привычки'];
+const chapters=[
+['Перед началом','Работай с тетрадью в тишине, без спешки. Можно пройти её за один раз или за несколько подходов. Подготовь пространство. Убери лишнее. Возьми чай или кофе. Отключи уведомления. Сядь удобно. Сделай пять глубоких вдохов и выдохов.',['Перелистай свой календарь','Каким был для тебя 2026 год по ощущениям?']],
+['О чём был мой год','Посмотри на сферы жизни и напиши, что важного происходило в каждой.',life],
+['Отпускание','',['Три вещи, которые я готов(а) отпустить, чтобы двигаться дальше','Три вещи, которым я готов(а) сказать «нет»'],3],
+['Шесть важных моментов года','Ответь честно, без идеализации.',['Самое мудрое решение, которое я принял(а)','Самый большой урок','Самый крупный риск','Самый большой сюрприз','Самая важная вещь, которую я сделал(а) для других','Самое большое дело, которое я завершил(а)']],
+['Шесть вопросов о годе','Ответь письменно, можно коротко.',['Чем я горжусь больше всего?','Какие три человека повлияли на меня сильнее всего?','На каких трёх людей больше всего повлиял(а) я?','Что у меня не получилось завершить?','Что лучшего я открыл(а) в себе?','За что я больше всего благодарен(а)?']],
+['Лучшие моменты','Опиши свои самые тёплые воспоминания. Где ты был(а)? С кем? Что чувствовал(а)? Какие запахи, звуки, вкусы запомнились?',['Мои самые тёплые воспоминания']],
+['Итог года','',[['Прошедший год в трёх словах',3],['Три моих главных достижения',3],'Книга или фильм моего года','Почему именно так?']],
+['Прощание и прощение','Можно написать столько, сколько сейчас хочется. Если ты пока не готова, пропусти этот раздел и вернись позже.',['Кому или чему я хочу сказать «прощай»?','Что я готов(а) простить — другим или себе?']]];
+const key = 'godovoy-kompas:2026-2027:v1';
+const total = chapters.length;
+const $ = id => document.getElementById(id);
+let storage = true;
+let state = {answers: {}, answerDates: {}, done: [], current: 0, started: false};
+try {
+  const saved = JSON.parse(localStorage.getItem(key));
+  if (saved && saved.answers && Array.isArray(saved.done)) {
+    const started = saved.started ?? true;
+    state = {...state, ...saved, started, answerDates: saved.answerDates || {}};
+  }
+} catch {
+  storage = false;
+}
+
+function hasAnswer(index) {
+  return Object.entries(state.answers).some(([id, value]) =>
+    id.startsWith(index + '-') && typeof value === 'string' && value.trim() !== '');
+}
+
+state.done = [...new Set(state.done.filter(index =>
+  Number.isInteger(index) && chapters[index] && hasAnswer(index)))];
+
+function save() {
+  try {
+    localStorage.setItem(key, JSON.stringify(state));
+    storage = true;
+  } catch {
+    storage = false;
+  }
+}
+
+function el(tag, text, className) {
+  const node = document.createElement(tag);
+  if (text) node.textContent = text;
+  if (className) node.className = className;
+  return node;
+}
+
+const hints = [
+  '',
+  'Что происходило в этой сфере? Как ты себя чувствовала? Что давало силы, а чего не хватало?',
+  'Что забирало силы или перестало тебе подходить? Что ты чувствуешь, когда думаешь об этом?',
+  'Почему этот момент важен для тебя? Что ты чувствовала тогда и что чувствуешь сейчас?',
+  'Можно вспомнить и большие события, и тихие личные перемены. Что изменилось в твоём отношении к себе?',
+  'Что сделало этот момент тёплым? Чему из этого хочется дать больше места в своей жизни?',
+  'Какие чувства объединяют эти слова и достижения? Что ты хочешь сохранить в следующем году?'
+];
+
+function update() {
+  const completed = state.done.length;
+  const progress = 'Завершено ' + completed + ' из ' + total;
+  $('homeBar').style.width = completed / total * 100 + '%';
+  $('homeProgress').textContent = progress;
+  $('sectionsProgress').textContent = progress;
+  $('finalProgress').textContent = progress;
+  const destination = '#chapter-' + (chapters[state.current] ? state.current : 0);
+  const label = state.started ? 'Продолжить тетрадь' : 'Начать путь';
+  for (const link of document.querySelectorAll('#start, #topStart, .resume')) {
+    link.href = destination;
+    link.textContent = label;
+  }
+  $('pastStart').href = destination;
+}
+
+function chapterStatus(index) {
+  if (state.done.includes(index)) return '✓ Завершён';
+  return hasAnswer(index) ? '◐ Начат' : '○ Не начат';
+}
+
+function renderSections(index) {
+  $('chapters').replaceChildren();
+  chapters.forEach(([title], j) => {
+    const item = el('li');
+    const link = el('a');
+    link.href = '#chapter-' + j;
+    if (j === index) {
+      link.setAttribute('aria-current', 'page');
+      link.onclick = () => {
+        $('sectionPicker').open = false;
+        $('chapterTitle').focus();
+      };
+    }
+    const status = el('span', chapterStatus(j), 'section-status');
+    status.id = 'section-status-' + j;
+    link.append(el('span', (j + 1) + '. ' + title), status);
+    item.append(link);
+    $('chapters').append(item);
+  });
+}
+
+function action(label, handler, primary = false) {
+  const button = el('button', label, primary ? 'btn primary' : 'btn');
+  button.type = 'button';
+  button.onclick = handler;
+  return button;
+}
+
+function advance(index) {
+  if (index + 1 < total) {
+    location.hash = 'chapter-' + (index + 1);
+    return;
+  }
+  location.hash = state.done.length === total ? 'final' : 'decision';
+}
+
+function render(index) {
+  const firstVisit = !state.started;
+  state.started = true;
+  state.current = index;
+  save();
+
+  $('sectionsHint').hidden = !firstVisit;
+  const [title, intro, prompts, count = 1] = chapters[index];
+  $('currentSection').textContent = title;
+  const exercise = $('exercise');
+  const heading = el('h1', title);
+  heading.id = 'chapterTitle';
+  heading.tabIndex = -1;
+  const progress = el('div', null, 'chapter-progress');
+  const completed = el('span', 'Завершено ' + state.done.length + ' из ' + total);
+  completed.setAttribute('aria-live', 'polite');
+  progress.append(el('span', 'Раздел ' + (index + 1) + ' из ' + total), completed);
+  exercise.replaceChildren(el('div', '2026 / Год минувший', 'eyebrow'), heading, progress);
+  if (intro) exercise.append(el('p', intro, 'introtext'));
+
+  const saveStatus = el('p', storage ? 'Ответы сохраняются в этом браузере.' : 'Сохранение недоступно.', 'muted');
+  prompts.forEach((value, j) => {
+    const [question, fields] = Array.isArray(value) ? value : [value, count];
+    const field = el('fieldset', null, 'field');
+    field.append(el('legend', question));
+    if (index === 0 && j === 0) {
+      field.append(el('p', 'Просмотри прошлый год неделя за неделей. Отметь важные события, встречи, проекты и поворотные моменты.'));
+    }
+    if (hints[index]) {
+      const hint = el('p', hints[index], 'question-hint');
+      hint.id = 'hint-' + j;
+      field.append(hint);
+    }
+    for (let k = 0; k < fields; k++) {
+      const id = index + '-' + j + '-' + k;
+      const textarea = el('textarea');
+      textarea.rows = fields > 1 ? 1 : 3;
+      textarea.placeholder = fields > 1 ? (k + 1) + '. Напиши здесь…' : 'Напиши здесь…';
+      textarea.setAttribute('aria-label', question + (fields > 1 ? ' — ответ ' + (k + 1) : ''));
+      if (hints[index]) textarea.setAttribute('aria-describedby', 'hint-' + j);
+      textarea.value = state.answers[id] || '';
+      textarea.oninput = () => {
+        state.answers[id] = textarea.value;
+        if (textarea.value.trim()) state.answerDates[id] = new Date().toISOString();
+        else delete state.answerDates[id];
+        if (state.done.includes(index) && !hasAnswer(index)) {
+          state.done = state.done.filter(item => item !== index);
+          completed.textContent = 'Завершено ' + state.done.length + ' из ' + total;
+          update();
+        }
+        $('section-status-' + index).textContent = chapterStatus(index);
+        save();
+        saveStatus.textContent = storage ? 'Ответ сохранён в этом браузере.' : 'Сохранение недоступно.';
+      };
+      field.append(textarea);
+    }
+    exercise.append(field);
+  });
+
+  const dialog = $('emptyDialog');
+  const actions = el('div', null, 'actions');
+  actions.append(action('Завершить раздел', () => {
+    if (!hasAnswer(index)) {
+      dialog.returnValue = '';
+      dialog.showModal();
+      return;
+    }
+    if (!state.done.includes(index)) state.done.push(index);
+    save();
+    advance(index);
+  }, true), action('Пропустить пока', () => advance(index)));
+
+  if (index > 0) {
+    const prev = el('a', '← Предыдущий раздел', 'btn');
+    prev.href = '#chapter-' + (index - 1);
+    actions.append(prev);
+  }
+  if (index + 1 < total) {
+    const next = el('a', 'Следующий раздел →', 'btn');
+    next.href = '#chapter-' + (index + 1);
+    actions.append(next);
+  }
+  actions.append(action('Сохранить PDF', exportPdf));
+  exercise.append(actions, saveStatus);
+}
+
+function route() {
+  const hash = location.hash.slice(1);
+  if (hash === 'first-question') {
+    location.replace('#chapter-0');
+    return;
+  }
+  const match = /^chapter-(\d+)$/.exec(hash);
+  const index = match ? Number(match[1]) : -1;
+  if (index >= total) {
+    location.replace('#transition');
+    return;
+  }
+
+  const dialog = $('emptyDialog');
+  if (dialog.open) dialog.close('');
+  const list = hash === 'sections';
+  const work = index >= 0 || list;
+  const decision = hash === 'decision';
+  const final = hash === 'final';
+  const gate = hash === 'transition';
+  const home = !(work || decision || final || gate);
+
+  $('home').hidden = !home;
+  $('work').hidden = !work;
+  $('decision').hidden = !decision;
+  $('final').hidden = !final;
+  $('transition').hidden = !gate;
+  $('header').classList.toggle('work-header', !home);
+
+  if (work) {
+    $('sectionPicker').open = list;
+    $('exercise').hidden = list;
+    $('sectionsProgress').hidden = !list;
+    $('listActions').hidden = !list;
+    if (list) {
+      $('sectionsHint').hidden = true;
+      $('currentSection').textContent = 'Оглавление';
+    } else {
+      render(index);
+    }
+    renderSections(index);
+  }
+  update();
+
+  if (!home || hash === 'home' || !hash) {
+    window.scrollTo({top: 0, behavior: 'instant'});
+    if (list) $('sectionsLabel').focus({preventScroll: true});
+    else if (work) $('chapterTitle').focus({preventScroll: true});
+    else if (decision || final) document.querySelector('#' + hash + ' h1').focus({preventScroll: true});
+  } else {
+    requestAnimationFrame(() => $(hash)?.scrollIntoView());
+  }
+}
+
+function exportPdf() {
+  const print = $('print');
+  print.replaceChildren(el('h1', 'Точка старта. Для себя.'), el('p', 'Личная рабочая тетрадь · 2026'),
+    el('p', 'Завершено: ' + state.done.length + ' из ' + total));
+  chapters.forEach(([title, intro, prompts, count = 1], i) => {
+    const section = el('section');
+    section.append(el('h2', title));
+    if (intro) section.append(el('p', intro));
+    prompts.forEach((value, j) => {
+      const [question, fields] = Array.isArray(value) ? value : [value, count];
+      section.append(el('h3', question));
+      for (let k = 0; k < fields; k++) {
+        const id = i + '-' + j + '-' + k;
+        const answer = state.answers[id] || '—';
+        section.append(el('p', (fields > 1 ? (k + 1) + '. ' : '') + answer));
+        if (state.answerDates[id]) {
+          section.append(el('small', new Date(state.answerDates[id]).toLocaleDateString('ru-RU')));
+        }
+      }
+    });
+    print.append(section);
+  });
+  window.print();
+}
+
+$('emptyDialog').addEventListener('close', event => {
+  if (event.currentTarget.returnValue === 'skip' && location.hash === '#chapter-' + state.current) {
+    advance(state.current);
+  }
+});
+$('topStart').addEventListener('click', event => {
+  if (event.currentTarget.hash === location.hash) {
+    window.scrollTo({top: 0, behavior: 'instant'});
+    $('chapterTitle')?.focus({preventScroll: true});
+  }
+});
+window.addEventListener('hashchange', route);
+route();
+
+const bot = window.SITE_CONFIG?.telegramBot;
+if (typeof bot === 'string' && /^[A-Za-z0-9_]{5,32}$/.test(bot)) {
+  $('payLink').href = 'https://t.me/' + bot;
+  $('payLink').hidden = false;
+  $('payDisabled').hidden = true;
+  $('payNote').textContent = 'Откроется Telegram-бот. Доступ к заданиям предоставляется отдельно после подтверждения оплаты.';
+}
+</script></body></html>
