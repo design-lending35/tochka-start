@@ -79,6 +79,21 @@
   .hero #start { display: flex; width: 100%; min-height: 50px; justify-content: center; }
   .hero-copy p:not(.eyebrow) { margin: 15px auto 0; }
 }
+.completion-star { display: inline-block; color: var(--wine); font-weight: 700; }
+.chapter-progress { column-gap: 12px; }
+.chapter-progress-bar { max-width: 22rem; }
+.chapter-progress-bar i { transition-duration: .8s; }
+.final-mark { display: block; color: var(--wine); font-size: 30px; line-height: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .completion-star.spark { animation: completion-spark .75s ease; }
+  .chapter-progress-bar .spark { animation: progress-grow .8s ease; }
+  #final .final-mark, #final .final-message, #final .actions { animation: final-reveal .55s both; }
+  #final .final-message { animation-delay: .25s; }
+  #final .actions { animation-delay: .45s; }
+}
+@keyframes completion-spark { 45% { transform: scale(2); } }
+@keyframes progress-grow { from { width: var(--previous-progress); } }
+@keyframes final-reveal { from { opacity: 0; transform: translateY(7px); } }
 </style></head><body><header id="header"><a class="brand" href="#home"><span>✧</span><div>Точка старта.<br><em>Для себя.</em></div></a><nav><a href="#about">О проекте</a><a href="#route">Как это работает</a><a href="#inside">Что внутри</a></nav><a class="btn small" id="topStart" href="#chapter-0">Начать путь ↗</a></header>
 <main id="home"><section class="hero">
   <div class="hero-content">
@@ -147,6 +162,7 @@
 </main>
 <main id="decision" class="work" hidden>
   <section class="exercise">
+    <span id="decisionStar" class="completion-star" aria-hidden="true" hidden>✧</span>
     <h1 tabindex="-1">Остались непройденные разделы. Хочешь вернуться к ним или закончить на сегодня?</h1>
     <div class="actions">
       <a class="btn" href="#sections">Вернуться к разделам</a>
@@ -156,9 +172,12 @@
 </main>
 <main id="final" class="work" hidden>
   <section class="exercise">
-    <h1 tabindex="-1">Итоги 2026</h1>
-    <p id="finalProgress"></p>
-    <p>Сохрани свои ответы в PDF или узнай больше о второй части — планировании 2027 года.</p>
+    <span class="final-mark" aria-hidden="true">✧</span>
+    <div class="final-message">
+      <h1 tabindex="-1">Итоги 2026</h1>
+      <p id="finalProgress"></p>
+      <p>Сохрани свои ответы в PDF или узнай больше о второй части — планировании 2027 года.</p>
+    </div>
     <div class="actions">
       <button class="btn primary" type="button" onclick="exportPdf()">Сохранить итоги 2026 в PDF</button>
       <a class="btn" href="#transition">Узнать о второй части →</a>
@@ -181,6 +200,7 @@ const key = 'godovoy-kompas:2026-2027:v1';
 const total = chapters.length;
 const $ = id => document.getElementById(id);
 let storage = true;
+let justCompleted = false;
 let state = {answers: {}, answerDates: {}, done: [], current: 0, started: false};
 try {
   const saved = JSON.parse(localStorage.getItem(key));
@@ -283,7 +303,7 @@ function advance(index) {
   location.hash = state.done.length === total ? 'final' : 'decision';
 }
 
-function render(index) {
+function render(index, celebrate) {
   const firstVisit = !state.started;
   state.started = true;
   state.current = index;
@@ -299,8 +319,21 @@ function render(index) {
   const progress = el('div', null, 'chapter-progress');
   const completed = el('span', 'Завершено ' + state.done.length + ' из ' + total);
   completed.setAttribute('aria-live', 'polite');
-  progress.append(el('span', 'Раздел ' + (index + 1) + ' из ' + total), completed);
-  exercise.replaceChildren(el('div', '2026 / Год минувший', 'eyebrow'), heading, progress);
+  const star = el('span', '✧', celebrate ? 'completion-star spark' : 'completion-star');
+  star.setAttribute('aria-hidden', 'true');
+  star.hidden = state.done.length === 0;
+  progress.append(el('span', 'Раздел ' + (index + 1) + ' из ' + total), completed, star);
+  const progressBar = el('div', null, 'progress chapter-progress-bar');
+  progressBar.setAttribute('aria-hidden', 'true');
+  const fill = el('i');
+  fill.style.width = state.done.length / total * 100 + '%';
+  if (celebrate) {
+    fill.style.setProperty('--previous-progress', (state.done.length - 1) / total * 100 + '%');
+    fill.classList.add('spark');
+    fill.addEventListener('animationend', () => fill.classList.remove('spark'), {once: true});
+  }
+  progressBar.append(fill);
+  exercise.replaceChildren(el('div', '2026 / Год минувший', 'eyebrow'), heading, progress, progressBar);
   if (intro) exercise.append(el('p', intro, 'introtext'));
 
   const saveStatus = el('p', storage ? 'Ответы сохраняются в этом браузере.' : 'Сохранение недоступно.', 'muted');
@@ -331,6 +364,9 @@ function render(index) {
         if (state.done.includes(index) && !hasAnswer(index)) {
           state.done = state.done.filter(item => item !== index);
           completed.textContent = 'Завершено ' + state.done.length + ' из ' + total;
+          fill.classList.remove('spark');
+          fill.style.width = state.done.length / total * 100 + '%';
+          star.hidden = state.done.length === 0;
           update();
         }
         $('section-status-' + index).textContent = chapterStatus(index);
@@ -350,7 +386,8 @@ function render(index) {
       dialog.showModal();
       return;
     }
-    if (!state.done.includes(index)) state.done.push(index);
+    justCompleted = !state.done.includes(index);
+    if (justCompleted) state.done.push(index);
     save();
     advance(index);
   }, true), action('Пропустить пока', () => advance(index)));
@@ -391,6 +428,11 @@ function route() {
   const gate = hash === 'transition';
   const home = !(work || decision || final || gate);
 
+  const celebrate = justCompleted;
+  justCompleted = false;
+  $('decisionStar').hidden = !(decision && celebrate);
+  $('decisionStar').classList.toggle('spark', decision && celebrate);
+
   $('home').hidden = !home;
   $('work').hidden = !work;
   $('decision').hidden = !decision;
@@ -407,7 +449,7 @@ function route() {
       $('sectionsHint').hidden = true;
       $('currentSection').textContent = 'Оглавление';
     } else {
-      render(index);
+      render(index, celebrate);
     }
     renderSections(index);
   }
