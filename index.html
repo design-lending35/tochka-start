@@ -201,6 +201,12 @@ const total = chapters.length;
 const $ = id => document.getElementById(id);
 let storage = true;
 let justCompleted = false;
+let visibleChapter = -1;
+let pageTurn;
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+reducedMotion.addEventListener('change', event => {
+  if (event.matches) pageTurn?.cancel();
+});
 let state = {answers: {}, answerDates: {}, done: [], current: 0, started: false};
 try {
   const saved = JSON.parse(localStorage.getItem(key));
@@ -428,6 +434,11 @@ function route() {
   const gate = hash === 'transition';
   const home = !(work || decision || final || gate);
 
+  const wasHome = !$('home').hidden;
+  const previousChapter = visibleChapter;
+  visibleChapter = index;
+  pageTurn?.cancel();
+
   const celebrate = justCompleted;
   justCompleted = false;
   $('decisionStar').hidden = !(decision && celebrate);
@@ -455,13 +466,23 @@ function route() {
   }
   update();
 
+  const scrollBehavior = wasHome && !reducedMotion.matches ? 'smooth' : 'instant';
   if (!home || hash === 'home' || !hash) {
-    window.scrollTo({top: 0, behavior: 'instant'});
+    window.scrollTo({top: 0, behavior: home ? scrollBehavior : 'instant'});
     if (list) $('sectionsLabel').focus({preventScroll: true});
     else if (work) $('chapterTitle').focus({preventScroll: true});
     else if (decision || final) document.querySelector('#' + hash + ' h1').focus({preventScroll: true});
   } else {
-    requestAnimationFrame(() => $(hash)?.scrollIntoView());
+    const target = $(hash);
+    if (target && $('home').contains(target)) target.scrollIntoView({behavior: scrollBehavior});
+  }
+
+  if (index >= 0 && index !== previousChapter && !reducedMotion.matches) {
+    const direction = index > previousChapter ? 1 : -1;
+    pageTurn = $('exercise').animate([
+      {opacity: .68, transform: 'perspective(1100px) translateX(' + direction * 9 + 'px) rotateY(' + direction * -4 + 'deg)'},
+      {opacity: 1, transform: 'perspective(1100px) translateX(0) rotateY(0)'}
+    ], {id: 'diary-page-turn', duration: 420, easing: 'cubic-bezier(.2,.7,.25,1)'});
   }
 }
 
