@@ -57,56 +57,9 @@
 @media (pointer: coarse) {
   #chapterTitle:focus, #sectionsLabel:focus, #decision h1:focus, #final h1:focus { outline: none; }
 }
-@page {
-  size: A4;
-  margin: 18mm 19mm 20mm;
-  @bottom-center { content: counter(page); font: 9pt Onest, sans-serif; color: #694634; }
-}
-@media print {
-  body { background: white; }
-  body > :not(#print) { display: none !important; }
-  #print { display: block; color: #13273f; font: 11pt/1.55 Onest, Arial, sans-serif; }
-  .pdf-cover {
-    margin-inline: 1mm;
-    border: 1px solid #aa9280;
-    padding: 15mm 11mm 12mm;
-    text-align: center;
-    break-inside: avoid;
-  }
-  .pdf-cover + .pdf-chapter { break-before: page; }
-  .pdf-cover h1, .pdf-chapter h2, .pdf-question h3 {
-    color: #4e0000;
-    font-family: Spectral, Georgia, serif;
-    font-weight: 400;
-  }
-  .pdf-cover h1 { font-size: 41pt; line-height: 1.08; margin: 8mm 0 7mm; }
-  .pdf-cover h1 span { display: block; }
-  .pdf-cover img {
-    display: block;
-    width: 108mm;
-    max-width: 100%;
-    max-height: 119mm;
-    object-fit: contain;
-    margin: 0 auto 8mm;
-  }
-  .pdf-caption { color: #694634; font-size: 9pt; letter-spacing: .12em; text-transform: uppercase; }
-  .pdf-cover p { margin: 3mm 0 0; }
-  .pdf-chapter { margin: 0 0 9mm; }
-  .pdf-chapter-title { border-top: 1px solid #aa9280; padding-top: 4mm; margin-bottom: 4mm; break-after: avoid; }
-  .pdf-chapter h2 { font-size: 25pt; line-height: 1.15; margin: 1mm 0 0; }
-  .pdf-question { margin: 0 0 5mm; }
-  .pdf-question h3 { font-size: 14pt; line-height: 1.3; margin: 0 0 2mm; break-after: avoid; }
-  .pdf-answer {
-    margin: 0 0 2mm;
-    border-inline-start: 1px solid #c9b29d;
-    padding-inline-start: 4mm;
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
-    orphans: 3;
-    widows: 3;
-  }
-  .pdf-date { display: block; font-size: 9pt; color: #694634; margin: 0 0 3mm 4mm; }
-}
+.pdf-download-status { flex-basis: 100%; font-size: 14px; }
+.pdf-download-status a { display: inline-block; margin: 8px 18px 0 0; text-decoration: underline; }
+.pdf-download-status span { display: block; }
 
 .hero { display: flex; }
 .hero-content {
@@ -144,7 +97,7 @@
 @keyframes completion-spark { 45% { transform: scale(2); } }
 @keyframes progress-grow { from { width: var(--previous-progress); } }
 @keyframes final-reveal { from { opacity: 0; transform: translateY(7px); } }
-</style><link rel="stylesheet" href="fonts/fonts.css"></head><body><header id="header"><a class="brand" href="#home"><span>✧</span><div>Точка старта.<br><em>Для себя.</em></div></a><nav><a href="#about">О проекте</a><a href="#route">Как это работает</a><a href="#inside">Что внутри</a></nav><a class="btn small" id="topStart" href="#chapter-0">Начать путь ↗</a></header>
+</style></head><body><header id="header"><a class="brand" href="#home"><span>✧</span><div>Точка старта.<br><em>Для себя.</em></div></a><nav><a href="#about">О проекте</a><a href="#route">Как это работает</a><a href="#inside">Что внутри</a></nav><a class="btn small" id="topStart" href="#chapter-0">Начать путь ↗</a></header>
 <main id="home"><section class="hero">
   <div class="hero-content">
     <div class="hero-title">
@@ -198,7 +151,7 @@
         <ol id="chapters" aria-labelledby="sectionsLabel"></ol>
       </details>
       <p id="sectionsProgress" hidden></p>
-      <div id="listActions" class="actions" hidden><button class="btn" type="button" onclick="exportPdf()">Сохранить PDF</button></div>
+      <div id="listActions" class="actions" hidden><button class="btn" type="button" onclick="exportPdf(event)">Сохранить PDF</button></div>
     </div>
     <article id="exercise" class="exercise"></article>
   </div>
@@ -229,13 +182,13 @@
       <p>Сохрани свои ответы в PDF или узнай больше о второй части — планировании 2027 года.</p>
     </div>
     <div class="actions">
-      <button class="btn primary" type="button" onclick="exportPdf()">Сохранить итоги 2026 в PDF</button>
+      <button class="btn primary" type="button" onclick="exportPdf(event)">Сохранить итоги 2026 в PDF</button>
       <a class="btn" href="#transition">Узнать о второй части →</a>
       <a class="btn" href="#sections">Вернуться к разделам</a>
     </div>
   </section>
-</main><main id="transition" hidden><section class="section" style="padding-top:150px;min-height:90vh;background:#13273f;color:#f1e8de"><div class="eyebrow">2026 → 2027 · Следующий шаг</div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:50px;align-items:start"><div><h1 style="font:400 clamp(46px,6vw,90px)/.95 var(--serif);margin:25px 0">Наметить будущее. <em>Куда дальше?</em></h1><p>Во второй части ты сможешь выбрать свои ориентиры, сформулировать цели и создать личный план на 2027 год.</p><div style="font:56px var(--serif)">1 499 ₽</div><p>Один платёж. Без подписки.</p><a id="payLink" class="btn primary" hidden rel="noopener noreferrer" target="_blank">Продолжить путь →</a><button id="payDisabled" class="btn primary" disabled>Продолжить путь →</button><p id="payNote" style="font-size:13px">Оплата пока не подключена. Бесплатная часть доступна полностью.</p><div class="actions"><button class="btn" onclick="exportPdf()">Сохранить итоги 2026 в PDF</button><a class="btn" href="#sections">Вернуться к разделам</a></div></div><div style="border-top:1px solid #839aaf;padding-top:24px"><div class="eyebrow">Шесть глав · Платная часть</div><h2 style="font:40px var(--serif)">Твой личный маршрут</h2><p>01 / Шесть пожеланий себе</p><p>02 / Источники энергии</p><p>03 / Волшебные тройки 2027</p><p>04 / Волшебные тройки 2027 · продолжение</p><p>05 / Цели по сферам жизни</p><p>06 / Мой вклад</p></div></div></section></main><footer><span>✧ Точка старта. Для себя.</span><span><a href="./for-two/">Тетрадь для двоих</a> · <a href="./for-family/">Семейная тетрадь</a></span></footer><div id="print" class="print-only"></div>
-<script src="config.js"></script><script>
+</main><main id="transition" hidden><section class="section" style="padding-top:150px;min-height:90vh;background:#13273f;color:#f1e8de"><div class="eyebrow">2026 → 2027 · Следующий шаг</div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:50px;align-items:start"><div><h1 style="font:400 clamp(46px,6vw,90px)/.95 var(--serif);margin:25px 0">Наметить будущее. <em>Куда дальше?</em></h1><p>Во второй части ты сможешь выбрать свои ориентиры, сформулировать цели и создать личный план на 2027 год.</p><div style="font:56px var(--serif)">1 499 ₽</div><p>Один платёж. Без подписки.</p><a id="payLink" class="btn primary" hidden rel="noopener noreferrer" target="_blank">Продолжить путь →</a><button id="payDisabled" class="btn primary" disabled>Продолжить путь →</button><p id="payNote" style="font-size:13px">Оплата пока не подключена. Бесплатная часть доступна полностью.</p><div class="actions"><button class="btn" onclick="exportPdf(event)">Сохранить итоги 2026 в PDF</button><a class="btn" href="#sections">Вернуться к разделам</a></div></div><div style="border-top:1px solid #839aaf;padding-top:24px"><div class="eyebrow">Шесть глав · Платная часть</div><h2 style="font:40px var(--serif)">Твой личный маршрут</h2><p>01 / Шесть пожеланий себе</p><p>02 / Источники энергии</p><p>03 / Волшебные тройки 2027</p><p>04 / Волшебные тройки 2027 · продолжение</p><p>05 / Цели по сферам жизни</p><p>06 / Мой вклад</p></div></div></section></main><footer><span>✧ Точка старта. Для себя.</span><span><a href="./for-two/">Тетрадь для двоих</a> · <a href="./for-family/">Семейная тетрадь</a></span></footer>
+<script src="config.js"></script><script src="pdf-download.js"></script><script>
 const life=['Личная жизнь, семья','Карьера, обучение','Друзья, сообщество','Отдых, хобби, творчество','Физическое здоровье, спорт','Психология, самопознание','Привычки'];
 const chapters=[
 ['Перед началом','Работай с тетрадью в тишине, без спешки. Можно пройти её за один раз или за несколько подходов. Подготовь пространство. Убери лишнее. Возьми чай или кофе. Отключи уведомления. Сядь удобно. Сделай пять глубоких вдохов и выдохов.',['Перелистай свой календарь','Каким был для тебя 2026 год по ощущениям?']],
@@ -534,54 +487,6 @@ function route() {
       {opacity: 1, transform: 'perspective(1100px) translateX(0) rotateY(0)'}
     ], {id: 'diary-page-turn', duration: 420, easing: 'cubic-bezier(.2,.7,.25,1)'});
   }
-}
-
-async function exportPdf() {
-  const print = $('print');
-  const cover = el('div', null, 'pdf-cover');
-  const title = el('h1', 'Точка старта.');
-  title.append(el('span', 'Для себя.'));
-  const art = el('img');
-  art.src = 'assets/hero.webp';
-  art.alt = '';
-  cover.append(el('p', 'Личная рабочая тетрадь · 2026', 'pdf-caption'), title, art,
-    el('p', 'Завершено: ' + state.done.length + ' из ' + total));
-  print.replaceChildren(cover);
-
-  chapters.forEach(([chapterTitle, , prompts, count = 1], i) => {
-    const section = el('section', null, 'pdf-chapter');
-    prompts.forEach((value, j) => {
-      const [question, fields] = Array.isArray(value) ? value : [value, count];
-      const entry = el('div', null, 'pdf-question');
-      for (let k = 0; k < fields; k++) {
-        const id = i + '-' + j + '-' + k;
-        const answer = state.answers[id];
-        if (typeof answer !== 'string' || !answer.trim()) continue;
-        entry.append(el('p', (fields > 1 ? (k + 1) + '. ' : '') + answer, 'pdf-answer'));
-        const date = new Date(state.answerDates[id]);
-        if (!Number.isNaN(date.getTime())) {
-          entry.append(el('small', date.toLocaleDateString('ru-RU'), 'pdf-date'));
-        }
-      }
-      if (!entry.childElementCount) return;
-      entry.prepend(el('h3', question));
-      section.append(entry);
-    });
-
-    if (!section.childElementCount) return;
-    const heading = el('div', null, 'pdf-chapter-title');
-    heading.append(el('div', 'Раздел ' + (i + 1) + ' из ' + total, 'pdf-caption'), el('h2', chapterTitle));
-    section.prepend(heading);
-    print.append(section);
-  });
-
-  if (print.childElementCount === 1) cover.append(el('p', 'Записей пока нет.'));
-  await Promise.allSettled([
-    art.decode().catch(() => art.remove()),
-    document.fonts.load('400 14pt Spectral', 'Точка старта 2026'),
-    document.fonts.load('400 11pt Onest', 'Личная рабочая тетрадь 2026')
-  ]);
-  window.print();
 }
 
 $('emptyDialog').addEventListener('close', event => {
