@@ -70,8 +70,10 @@
 }
 .hero-title { grid-area: 1 / 1; align-self: end; }
 .hero-copy { grid-area: 2 / 1; }
+.hero-copy p:not(.eyebrow) { margin: 16px 0; }
 .hero-art { grid-area: 1 / 2 / span 3; align-self: center; }
-.hero #start { grid-area: 3 / 1; align-self: start; justify-self: start; }
+.hero-cta { grid-area: 3 / 1; align-self: start; }
+.hero .hero-cta .hero-price { font-size: 14px; margin: 12px 0 0; }
 @media (max-width: 850px) {
   .hero { display: block; padding: 102px 6% 65px; }
   .hero-content { display: block; text-align: center; }
@@ -79,8 +81,12 @@
   .hero h1 { margin: 0; font-size: clamp(44px, 12vw, 60px); }
   .hero .ornament { display: none; }
   .hero-art { max-height: clamp(130px, calc(100svh - 310px), 310px); margin: 18px auto 16px; }
-  .hero #start { display: flex; width: 100%; min-height: 50px; justify-content: center; }
+  .hero #start { display: flex; width: 100%; min-height: 50px; justify-content: center; padding-inline: 12px; font-size: clamp(18px, 5vw, 23px); }
   .hero-copy p:not(.eyebrow) { margin: 15px auto 0; }
+}
+@media (max-width: 350px) {
+  .hero-art { max-height: clamp(130px, calc(100svh - 330px), 310px); }
+  .hero #start { padding-block: 10px; }
 }
 .completion-star { display: inline-block; color: var(--wine); font-weight: 700; }
 .chapter-progress { column-gap: 12px; }
@@ -106,10 +112,13 @@
       <div class="ornament" aria-hidden="true">✧</div>
     </div>
     <img class="hero-art" src="assets/hero.webp" alt="Круглая арка с видом на горы на рассвете">
-    <a class="btn primary" id="start" href="#chapter-0">Начать путь</a>
+    <div class="hero-cta">
+      <a class="btn primary" id="start" href="#chapter-0">Начать с итогов 2026 — бесплатно</a>
+      <p class="hero-price">Планирование 2027 · 1 499 ₽</p>
+    </div>
     <div class="hero-copy">
-      <p>Пространство для честного разговора с собой, подведения итогов и выбора направления на новый год.</p>
-      <p style="font-size:14px">Итоги 2026 — бесплатно. Планирование 2027 — 1 499 ₽.</p>
+      <p>Цифровая тетрадь, которая поможет осмыслить свой год, понять, чего хочется тебе, и наметить следующие шаги.</p>
+      <p>Отвечай на вопросы прямо на сайте, в своём темпе.</p>
     </div>
   </div><div class="hero-foot"><span>ПРОШЛОЕ · НАСТОЯЩЕЕ · БУДУЩЕЕ</span><a href="#about">ЛИСТАЙ ДАЛЬШЕ ↓</a></div></section>
 <section class="section intro" id="about"><div><div class="eyebrow">01 / О проекте</div><h2>От понимания себя —<br><em>к первым шагам.</em></h2>
@@ -266,7 +275,7 @@ function update() {
   const label = state.started ? 'Продолжить тетрадь' : 'Начать путь';
   for (const link of document.querySelectorAll('#start, #topStart, .resume')) {
     link.href = destination;
-    link.textContent = label;
+    link.textContent = !state.started && link.id === 'start' ? 'Начать с итогов 2026 — бесплатно' : label;
   }
   $('pastStart').href = destination;
 }
